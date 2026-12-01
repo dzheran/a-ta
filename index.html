@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <!-- Заборона масштабування для комфортної гри з iPhone без випадкових зумів -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Танки: Акустичний Бій (Аудіо-гра)</title>
+    <!-- Підключення Tailwind CSS для сучасної, контрастної та адаптивної верстки -->
+    <meta name="theme-color" content="#090d16">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg">
+    <style>
+*,::before,::after{box-sizing:border-box;border:0 solid}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{font-size:inherit;font-weight:inherit}
+ul,ol{padding:0}
+button,select{font:inherit;color:inherit;background:transparent;cursor:pointer;border-radius:0;padding:0}
+.aspect-square{aspect-ratio:1/1}
+.bg-amber-500{background-color:#f59e0b}
+.bg-amber-500\/30{background-color:rgba(245,158,11,0.3)}
+.bg-amber-600{background-color:#d97706}
+.bg-amber-800\/80{background-color:rgba(146,64,14,0.8)}
+.bg-emerald-500{background-color:#10b981}
+.bg-emerald-600{background-color:#059669}
+.bg-indigo-600{background-color:#4f46e5}
+.bg-rose-600{background-color:#e11d48}
+.bg-rose-700{background-color:#be123c}
+.bg-sky-600{background-color:#0284c7}
+.bg-slate-600{background-color:#475569}
+.bg-slate-700{background-color:#334155}
+.bg-slate-800{background-color:#1e293b}
+.bg-slate-900{background-color:#0f172a}
+.bg-slate-950{background-color:#020617}
+.bg-slate-950\/70{background-color:rgba(2,6,23,0.7)}
+.bg-slate-950\/95{background-color:rgba(2,6,23,0.95)}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-amber-400{border-color:#fbbf24}
+.border-amber-500\/50{border-color:rgba(245,158,11,0.5)}
+.border-amber-800{border-color:#92400e}
+.border-b-4{border-bottom-width:4px}
+.border-rose-800{border-color:#9f1239}
+.border-slate-600{border-color:#475569}
+.border-slate-700{border-color:#334155}
+.border-slate-800\/80{border-color:rgba(30,41,59,0.8)}
+.col-span-2{grid-column:span 2/span 2}
+.contents{display:contents}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-grow{flex-grow:1}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.grid{display:grid}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.hidden{display:none}
+.inset-0{inset:0}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-relaxed{line-height:1.625}
+.list-disc{list-style-type:disc}
+.max-h-\[85vh\]{max-height:85vh}
+.max-w-\[380px\]{max-width:380px}
+.max-w-lg{max-width:32rem}
+.max-w-md{max-width:28rem}
+.mb-2\.5{margin-bottom:0.625rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-5{margin-bottom:1.25rem}
+.min-h-screen{min-height:100vh}
+.mt-5{margin-top:1.25rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-3{margin-top:0.75rem;margin-bottom:0.75rem}
+.overflow-y-auto{overflow-y:auto}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1.0rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.pl-5{padding-left:1.25rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}
+.py-4{padding-top:1.0rem;padding-bottom:1.0rem}
+.py-5{padding-top:1.25rem;padding-bottom:1.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-lg{border-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.shadow{box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.7)}
+.shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,.5)}
+.space-y-2\.5>*+*{margin-top:0.625rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+.text-amber-300{color:#fcd34d}
+.text-amber-400{color:#fbbf24}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-slate-100{color:#f1f5f9}
+.text-slate-200{color:#e2e8f0}
+.text-slate-400{color:#94a3b8}
+.text-slate-950{color:#020617}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-white{color:#fff}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.tracking-wide{letter-spacing:.025em}
+.tracking-wider{letter-spacing:.05em}
+.transition{transition:all .15s ease}
+.w-full{width:100%}
+.z-50{z-index:50}
+.hover\:bg-amber-400:hover{background-color:#fbbf24}
+.hover\:bg-amber-500:hover{background-color:#f59e0b}
+.hover\:bg-emerald-500:hover{background-color:#10b981}
+.hover\:bg-indigo-500:hover{background-color:#6366f1}
+.hover\:bg-rose-500:hover{background-color:#f43f5e}
+.hover\:bg-sky-500:hover{background-color:#0ea5e9}
+.hover\:bg-slate-600:hover{background-color:#475569}
+.hover\:bg-slate-700:hover{background-color:#334155}
+.focus\:outline-none:focus{outline:2px solid transparent}
+.focus\:ring-2:focus{box-shadow:0 0 0 2px #fbbf24}
+.active\:bg-amber-500:active{background-color:#f59e0b}
+.active\:bg-amber-600:active{background-color:#d97706}
+.active\:bg-amber-700:active{background-color:#b45309}
+.active\:bg-emerald-700:active{background-color:#047857}
+.active\:bg-indigo-700:active{background-color:#4338ca}
+.active\:bg-rose-700:active{background-color:#be123c}
+.active\:bg-sky-700:active{background-color:#0369a1}
+.active\:bg-slate-600:active{background-color:#475569}
+.active\:bg-slate-800:active{background-color:#1e293b}
+.active\:border-b-0:active{border-bottom-width:0}
+.active\:text-slate-950:active{color:#020617}
+@media(min-width:640px){.sm\:col-span-4{grid-column:span 4/span 4}
+.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sm\:p-6{padding:1.5rem}}
+.hidden{display:none !important}
+        /* Базові налаштування для зручності дотиків на iOS */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        /* Візуальний фокус для користувачів зі слабким зором або клавіатурою */
+        button:focus-visible, [role="gridcell"]:focus-visible {
+            outline: 4px solid #facc15;
+            outline-offset: 2px;
+        }
+        /* Анімація пульсації радара */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .radar-active {
+            animation: pulse-ring 1.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 max-w-lg mx-auto">
+
+    <!-- Приховані регіони ARIA-LIVE для надійного озвучення у Safari VoiceOver на iOS -->
+    <div id="sr-assertive-1" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+    <div id="sr-assertive-2" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+    <div id="sr-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ВЕРХНЯ ПАНЕЛЬ ЗАГОЛОВКА -->
+    <header id="app-header" class="bg-slate-900 border-2 border-slate-700 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between">
+            <h1 class="text-xl font-extrabold tracking-wide text-amber-400">
+                ТАНКИ: АКУСТИЧНИЙ БІЙ
+            </h1>
+            <button id="btn-help" type="button" 
+                aria-label="Довідка та правила керування"
+                class="bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-amber-300 font-bold py-2 px-3 rounded-xl border border-slate-600 text-sm">
+                Правила
+            </button>
+        </div>
+    </header>
+
+    <!-- ЦЕНТРАЛЬНА ЗОНА: СТАРТОВИЙ ЕКРАН ТА ЗГОРНУТА ТАКТИЧНА КАРТА -->
+    <main class="my-3 flex-grow flex flex-col justify-center">
+        
+        <!-- Стартовий екран активації аудіо (обов'язково для Safari на iOS) -->
+        <div id="start-screen" class="bg-slate-900 border-2 border-amber-500/50 rounded-2xl p-6 text-center shadow-2xl">
+            <p class="text-base text-slate-200 mb-5 leading-relaxed">
+                Одягніть навушники для стерео-навігації. Слухайте голос диктора, звуки двигунів, радар та тихий дрон-розвідник. Нижче можна обрати завдання, кількість і тип ворогів; за замовчуванням — серія рівнів.
+            </p>
+            <div class="flex flex-col gap-2.5 mb-5 text-left">
+                <button id="btn-tilt" type="button" aria-pressed="false"
+                    aria-label="Керування нахилом: вимкнено. Натисніть, щоб увімкнути"
+                    class="w-full py-3 px-3 bg-slate-700 hover:bg-slate-600 active:bg-slate-800 text-slate-100 font-bold text-base rounded-xl shadow transition">Керування нахилом: вимкнено</button>
+                <label for="sel-tilt" class="text-sm text-slate-200 font-bold">Чутливість нахилу</label>
+                <select id="sel-tilt" class="w-full py-3 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold">
+                    <option value="low">Низька</option>
+                    <option value="medium" selected>Середня</option>
+                    <option value="high">Висока</option>
+                </select>
+            </div>
+            <button id="btn-start" type="button"
+                aria-label="Почати бій та увімкнути звук"
+                class="w-full py-5 px-6 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-black text-xl rounded-2xl shadow-lg tracking-wide transition">
+                ПОЧАТИ БІЙ
+            </button>
+            <div class="flex flex-col gap-2.5 mt-5 text-left">
+                <label for="sel-mission" class="text-sm text-slate-200 font-bold">Завдання</label>
+                <select id="sel-mission" class="w-full py-3 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold">
+                    <option value="series">Серія</option>
+                    <option value="destroy">Зачистка сектору</option>
+                    <option value="beacon">Евакуація до маяка</option>
+                    <option value="survive">Утримання позиції</option>
+                    <option value="ew">Придушення РЕБ</option>
+                </select>
+                <label for="sel-squad" class="text-sm text-slate-200 font-bold">Склад ворогів</label>
+                <select id="sel-squad" class="w-full py-3 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold">
+                    <option value="auto">За рівнем</option>
+                    <option value="custom">Власний склад</option>
+                </select>
+                <div id="basic-opts" class="flex flex-col gap-2.5">
+                <label for="sel-count" class="text-sm text-slate-200 font-bold">Кількість ворогів</label>
+                <select id="sel-count" class="w-full py-3 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold">
+                    <option value="auto">За рівнем</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                    <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                </select>
+                <div id="type-group" role="group" aria-label="Тип ворожих танків" class="grid grid-cols-3 gap-2 mt-5">
+                    <button id="type-heavy" type="button" aria-pressed="false" class="py-3 px-2 font-bold text-sm rounded-xl shadow transition bg-slate-700 text-slate-100">Лише важкі</button>
+                    <button id="type-light" type="button" aria-pressed="false" class="py-3 px-2 font-bold text-sm rounded-xl shadow transition bg-slate-700 text-slate-100">Лише легкі</button>
+                    <button id="type-mixed" type="button" aria-pressed="true" class="py-3 px-2 font-bold text-sm rounded-xl shadow transition bg-amber-500 text-slate-950">Змішані</button>
+                </div>
+                </div>
+                <div id="squad-panel" class="hidden flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="sq-heavy-hunter" class="text-sm text-slate-200 font-bold">Важкі мисливці</label>
+                        <select id="sq-heavy-hunter" class="py-2 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="sq-heavy-rusher" class="text-sm text-slate-200 font-bold">Важкі берсерки</label>
+                        <select id="sq-heavy-rusher" class="py-2 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="sq-heavy-flanker" class="text-sm text-slate-200 font-bold">Важкі фланговики</label>
+                        <select id="sq-heavy-flanker" class="py-2 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="sq-heavy-ambusher" class="text-sm text-slate-200 font-bold">Важкі засадники</label>
+                        <select id="sq-heavy-ambusher" class="py-2 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="sq-light-hunter" class="text-sm text-slate-200 font-bold">Легкі мисливці</label>
+                        <select id="sq-light-hunter" class="py-2 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="sq-light-rusher" class="text-sm text-slate-200 font-bold">Легкі берсерки</label>
+                        <select id="sq-light-rusher" class="py-2 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="sq-light-flanker" class="text-sm text-slate-200 font-bold">Легкі фланговики</label>
+                        <select id="sq-light-flanker" class="py-2 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="sq-light-ambusher" class="text-sm text-slate-200 font-bold">Легкі засадники</label>
+                        <select id="sq-light-ambusher" class="py-2 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+                    </div>
+                </div>
+                <label for="sel-air" class="text-sm text-slate-200 font-bold">Повітряні удари</label>
+                <select id="sel-air" class="w-full py-3 px-3 bg-slate-800 text-slate-100 border-2 border-slate-600 rounded-xl text-base font-bold">
+                    <option value="off">Вимкнено</option>
+                    <option value="rare">Рідко (один за рівень)</option>
+                    <option value="often">Часто (кілька за рівень)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Повноекранне модальне вікно тактичної карти (на екрані лише сітка 8×8 та кнопка «Згорнути карту» знизу) -->
+        <div id="game-board-wrapper" role="dialog" aria-label="Тактична карта 8 на 8"
+             class="hidden fixed inset-0 bg-slate-950 z-50 p-4 flex-col items-center justify-center">
+            <div id="grid-container" role="grid" aria-label="Сітка поля бою 8 на 8"
+                 class="grid grid-cols-8 gap-1.5 bg-slate-900 p-2.5 rounded-2xl border-2 border-slate-700 w-full max-w-[380px] aspect-square shadow-2xl">
+                <!-- Клітинки генеруються через JS -->
+            </div>
+            <button id="btn-close-map" type="button"
+                aria-label="Згорнути тактичну карту"
+                class="mt-5 w-full max-w-[380px] py-4 px-6 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-black text-lg rounded-2xl shadow-lg">
+                Згорнути карту
+            </button>
+        </div>
+
+        <!-- Модальне вікно правил (замість стандартного alert) -->
+        <div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title"
+             class="hidden fixed inset-0 bg-slate-950/95 z-50 p-5 flex flex-col justify-center items-center">
+            <div class="bg-slate-900 border-2 border-amber-400 rounded-2xl p-5 max-w-md w-full max-h-[85vh] overflow-y-auto">
+                <h2 id="help-title" class="text-xl font-bold text-amber-400 mb-3">Як грати на слух</h2>
+                <ul class="space-y-2.5 text-sm text-slate-200 mb-5 list-disc pl-5">
+                    <li><strong>Поле 8×8 клітинок:</strong> Ви керуєте танком. Кожен бій генерує новий ландшафт та різні ролі ворогів (Мисливці, Фланговики, Засадники, Берсерки).</li>
+                    <li><strong>Типи місій:</strong> Окрім <em>Зачистки</em> (знищити всіх ворогів), трапляються місії <em>Евакуація</em> (дістатися до радіомаяка 🚩, що подає звуковий сигнал) та <em>Утримання позиції</em> (вижити 8 ходів під натиском підкріплень).</li>
+                    <li><strong>Тактична карта (🗺️):</strong> Початково згорнута. При розгортанні показує весь ландшафт (стіни, блоки, кущі) та об'єкти, розвідані дроном або радаром.</li>
+                    <li><strong>Шум Радара (📡):</strong> Показує напрямок до ворогів на всій карті та відкриває всю карту, але <em>гучний імпульс демаскує вас</em> — вороги чують сигнал і йдуть на нього!</li>
+                    <li><strong>Дрон-розвідник (🛸):</strong> Безшумно сканує все у радіусі 2 клітинок навколо танка (ворогів, міни, припаси), не видаючи вашу позицію ворогам. Ліміт — 5 запусків на рівень.</li>
+                    <li><strong>Боєкомплект (2 снаряди):</strong> Якщо снаряди закінчилися, натискання «Вогонь» витратить хід на перезарядку.</li>
+                    <li><strong>Важкі танки (🛡️):</strong> Витримують 2 влучання. Перший постріл лише пробиває їхню броню.</li>
+                    <li><strong>Предмети:</strong> Ремкомплект (🔧) відновлює 35% броні або відкладається в запас, якщо броня ціла. Міна (💥) завдає 40% шкоди.</li>
+                </ul>
+                <button id="btn-close-help" type="button"
+                    class="w-full py-4 bg-amber-500 text-slate-950 font-extrabold rounded-xl text-lg">
+                    Зрозуміло, повернутися в бій
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- НИЖНЯ ПАНЕЛЬ КЕРУВАННЯ: ВЕЛИКІ КНОПКИ ДЛЯ ВЕЛИКОГО ПАЛЬЦЯ ТА VOICEOVER -->
+    <footer id="controls-panel" class="hidden bg-slate-900 border-2 border-slate-700 rounded-2xl p-3 shadow-2xl">
+        
+        <!-- Верхній ряд: Радар, Дрон, Карта, Стан та Ремонт -->
+        <div id="top-controls-row" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2.5">
+            <button id="btn-radar" type="button"
+                aria-label="Акустичний радар: просканувати всю карту, але видати свою позицію"
+                class="py-3.5 px-2 bg-sky-600 hover:bg-sky-500 active:bg-sky-700 text-white font-extrabold text-sm rounded-xl shadow flex items-center justify-center gap-1">
+                <span>📡 РАДАР</span>
+            </button>
+            <button id="btn-drone" type="button"
+                aria-label="Тихий дрон-розвідник: перевірити 2 клітинки навколо танка без демаскування (залишилось 5 зарядів)"
+                class="py-3.5 px-2 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-extrabold text-sm rounded-xl shadow flex items-center justify-center gap-1">
+                <span>🛸 ДРОН (5)</span>
+            </button>
+            <button id="btn-map" type="button"
+                aria-expanded="false"
+                aria-controls="game-board-wrapper"
+                aria-label="Тактична карта: розгорнути для дослідження ландшафту та розвіданих цілей"
+                class="py-3.5 px-2 bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-slate-950 font-extrabold text-sm rounded-xl shadow flex items-center justify-center gap-1">
+                <span>🗺️ КАРТА</span>
+            </button>
+            <button id="btn-status" type="button"
+                aria-label="Статус: озвучити завдання, координати, броню, снаряди та перешкоди навколо"
+                class="py-3.5 px-2 bg-slate-700 hover:bg-slate-600 active:bg-slate-800 text-slate-100 font-bold text-sm rounded-xl shadow flex items-center justify-center gap-1">
+                <span>🧭 СТАТУС</span>
+            </button>
+            <button id="btn-repeat" type="button"
+                aria-label="Повтор: ще раз озвучити останнє повідомлення"
+                class="py-3.5 px-2 bg-slate-700 hover:bg-slate-600 active:bg-slate-800 text-slate-100 font-bold text-sm rounded-xl shadow flex items-center justify-center gap-1">
+                <span>🔁 ПОВТОР</span>
+            </button>
+            <button id="btn-repair" type="button"
+                aria-label="Ремонт: використати запасний ремкомплект для відновлення броні"
+                class="hidden col-span-2 sm:col-span-4 py-3 px-3 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-extrabold text-base rounded-xl shadow flex items-center justify-center gap-2">
+                <span>🔧 РЕМОНТ (1)</span>
+            </button>
+        </div>
+
+        <!-- Центральний ряд: Поворот ліворуч, Вперед, Поворот праворуч -->
+        <div class="grid grid-cols-3 gap-2.5 mb-2.5">
+            <button id="btn-left" type="button"
+                aria-label="Повернути ліворуч на 90 градусів"
+                class="py-4 bg-slate-800 hover:bg-slate-700 active:bg-amber-500 active:text-slate-950 text-amber-300 font-black text-lg rounded-xl border border-slate-600 shadow">
+                ↺ ЛІВО
+            </button>
+            <button id="btn-forward" type="button"
+                aria-label="Їхати вперед на одну клітинку"
+                class="py-4 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-black text-lg rounded-xl shadow">
+                ▲ ВПЕРЕД
+            </button>
+            <button id="btn-right" type="button"
+                aria-label="Повернути праворуч на 90 градусів"
+                class="py-4 bg-slate-800 hover:bg-slate-700 active:bg-amber-500 active:text-slate-950 text-amber-300 font-black text-lg rounded-xl border border-slate-600 shadow">
+                ПРАВО ↻
+            </button>
+        </div>
+
+        <!-- Нижній ряд: Задній хід та Кнопка Вогонь -->
+        <div class="grid grid-cols-3 gap-2.5">
+            <button id="btn-backward" type="button"
+                aria-label="Задній хід: відступити на одну клітинку назад"
+                class="py-5 bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-slate-200 font-extrabold text-base rounded-xl border border-slate-600 shadow">
+                ▼ НАЗАД
+            </button>
+            <button id="btn-fire" type="button"
+                aria-label="Вогонь з гармати або перезарядка"
+                class="col-span-2 py-5 bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-black text-xl tracking-wider rounded-xl shadow-lg border-b-4 border-rose-800 active:border-b-0">
+                🔥 ВОГОНЬ!
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * ============================================================================
+         * АУДІО-ДВИГУН (WEB AUDIO API)
+         * Генерує всі звукові ефекти програмно без зовнішніх файлів.
+         * Підтримує просторове позиціонування (StereoPanner) для навушників.
+         * ============================================================================
+         */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+            }
+
+            // Ініціалізація контексту при першому дотику користувача (вимога Safari iOS)
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.value = 0.7;
+                    this.masterGain.connect(this.ctx.destination);
+                }
+                if (this.ctx.state !== 'running') {
+                    this.ctx.resume();
+                }
+            }
+
+            // Допоміжна функція для створення стерео-панорами (-1 ліво, 0 центр, +1 право)
+            createPanner(panValue = 0) {
+                if (this.ctx.createStereoPanner) {
+                    const panner = this.ctx.createStereoPanner();
+                    panner.pan.value = Math.max(-1, Math.min(1, panValue));
+                    panner.connect(this.masterGain);
+                    return panner;
+                }
+                return this.masterGain;
+            }
+
+            // Генератор білого шуму (для вибухів, пострілів та гусениць)
+            createNoiseBuffer(duration = 0.5) {
+                const bufferSize = this.ctx.sampleRate * duration;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                return buffer;
+            }
+
+            // Звук руху танка (низькочастотний рокіт гусениць)
+            playMove() {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(55, now);
+                osc.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+
+                osc.connect(gain);
+                gain.connect(this.masterGain);
+
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+
+            // Рух ворожого танка (стерео, гучність за відстанню)
+            playEnemyMove(pan = 0, distance = 5) {
+                if (!this.ctx || distance > 7) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(70, now);
+                osc.frequency.exponentialRampToValueAtTime(52, now + 0.2);
+                gain.gain.setValueAtTime(Math.max(0.03, 0.2 - distance * 0.025), now);
+                gain.gain.exponentialRampToValueAtTime(0.005, now + 0.22);
+                osc.connect(gain);
+                gain.connect(panner);
+                osc.start(now);
+                osc.stop(now + 0.22);
+            }
+
+            // Звук повороту башти / корпусу
+            playTurn(pan = 0) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(210, now + 0.12);
+
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+
+                osc.connect(gain);
+                gain.connect(panner);
+
+                osc.start(now);
+                osc.stop(now + 0.14);
+            }
+
+            // Звук зіткнення зі стіною або перешкодою
+            playBump(isSteel = false) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = isSteel ? 'square' : 'sine';
+                osc.frequency.setValueAtTime(isSteel ? 280 : 95, now);
+                osc.frequency.exponentialRampToValueAtTime(isSteel ? 180 : 40, now + 0.18);
+
+                gain.gain.setValueAtTime(0.35, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+
+                osc.connect(gain);
+                gain.connect(this.masterGain);
+
+                osc.start(now);
+                osc.stop(now + 0.2);
+            }
+
+            // Шурхіт листя при заїзді в кущі
+            playBush() {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = this.createNoiseBuffer(0.25);
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1800, now);
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.masterGain);
+
+                noise.start(now);
+            }
+
+            // Постріл гармати (потужний басовий імпульс + гуркіт)
+            playShot(pan = 0, volume = 0.8) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+
+                const osc = this.ctx.createOscillator();
+                const oscGain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(160, now);
+                osc.frequency.exponentialRampToValueAtTime(32, now + 0.35);
+
+                oscGain.gain.setValueAtTime(volume, now);
+                oscGain.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
+
+                osc.connect(oscGain);
+                oscGain.connect(panner);
+                osc.start(now);
+                osc.stop(now + 0.38);
+
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = this.createNoiseBuffer(0.4);
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(950, now);
+
+                const noiseGain = this.ctx.createGain();
+                noiseGain.gain.setValueAtTime(volume * 0.75, now);
+                noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+
+                noise.connect(filter);
+                filter.connect(noiseGain);
+                noiseGain.connect(panner);
+                noise.start(now);
+            }
+
+            // Вибух (влучання в танк, цеглу або міну)
+            playExplosion(pan = 0, volume = 0.85) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = this.createNoiseBuffer(0.65);
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(600, now);
+                filter.frequency.exponentialRampToValueAtTime(90, now + 0.65);
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(volume, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.65);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(panner);
+
+                noise.start(now);
+            }
+
+            // Сигнал акустичного радара
+            playRadarPing(pan = 0, distance = 4, onLineOfFire = false) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+
+                const vol = Math.max(0.18, 0.65 - distance * 0.06);
+                const baseFreq = onLineOfFire ? 980 : 640;
+
+                const playBeep = (offset, freq) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + offset);
+                    gain.gain.setValueAtTime(vol, now + offset);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
+                    osc.connect(gain);
+                    gain.connect(panner);
+                    osc.start(now + offset);
+                    osc.stop(now + offset + 0.14);
+                };
+
+                playBeep(0, baseFreq);
+                if (onLineOfFire) {
+                    playBeep(0.16, 1280);
+                }
+            }
+
+            // Тихе дзижчання дрона-розвідника
+            playDroneScan(pan = 0, isThreat = false) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(isThreat ? 660 : 520, now);
+                osc.frequency.exponentialRampToValueAtTime(isThreat ? 780 : 590, now + 0.14);
+
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+                osc.connect(gain);
+                gain.connect(panner);
+
+                osc.start(now);
+                osc.stop(now + 0.16);
+            }
+
+            // Ритмічний пульс радіомаяка для місії «Евакуація»
+            playBeaconPing(pan = 0, distance = 5) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+                const vol = Math.max(0.12, 0.45 - distance * 0.04);
+
+                [880, 1174.66].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                    gain.gain.setValueAtTime(vol, now + i * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.12);
+                    osc.connect(gain);
+                    gain.connect(panner);
+                    osc.start(now + i * 0.11);
+                    osc.stop(now + i * 0.11 + 0.12);
+                });
+            }
+
+            // Радіосигнал: ворог передав вашу позицію
+            playRadioBlip(pan = 0) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+                [0, 0.13].forEach(off => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(1200, now + off);
+                    gain.gain.setValueAtTime(0.14, now + off);
+                    gain.gain.exponentialRampToValueAtTime(0.005, now + off + 0.09);
+                    osc.connect(gain);
+                    gain.connect(panner);
+                    osc.start(now + off);
+                    osc.stop(now + off + 0.1);
+                });
+            }
+
+            // Сирена повітряної тривоги
+            playAirRaid(pan = 0) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(420, now);
+                osc.frequency.linearRampToValueAtTime(880, now + 0.45);
+                osc.frequency.linearRampToValueAtTime(420, now + 0.9);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.22, now + 0.1);
+                gain.gain.linearRampToValueAtTime(0.0001, now + 0.95);
+                osc.connect(gain);
+                gain.connect(panner);
+                osc.start(now);
+                osc.stop(now + 1);
+            }
+
+            // Завивання перешкод РЕБ-бункера
+            playJamming(pan = 0, distance = 5) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+                const vol = Math.max(0.05, 0.3 - distance * 0.03);
+                [58, 61, 983].forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = i < 2 ? 'sawtooth' : 'square';
+                    osc.frequency.setValueAtTime(f, now);
+                    if (i === 2) osc.frequency.linearRampToValueAtTime(f * 1.35, now + 0.5);
+                    gain.gain.setValueAtTime(vol * (i < 2 ? 0.7 : 0.25), now);
+                    gain.gain.exponentialRampToValueAtTime(0.005, now + 0.6);
+                    osc.connect(gain);
+                    gain.connect(panner);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                });
+            }
+
+            // Короткий сигнал розпізнаного жесту нахилу
+            playTilt(kind) {
+                if (!this.ctx) return;
+                const freq = { forward: 660, back: 440, left: 520, right: 780, fire: 200 }[kind] || 600;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.005, now + 0.09);
+                osc.connect(gain);
+                gain.connect(this.masterGain);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            }
+
+            // Фанфари перемоги
+            playVictory() {
+                if (!this.ctx) return;
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // До, Мі, Соль, До
+                notes.forEach((freq, idx) => {
+                    const now = this.ctx.currentTime + idx * 0.14;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.connect(gain);
+                    gain.connect(this.masterGain);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                });
+            }
+
+            // Звук перезарядки затвора
+            playReload() {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                [300, 480].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+                    gain.gain.setValueAtTime(0.22, now + i * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.14 + 0.1);
+                    osc.connect(gain);
+                    gain.connect(this.masterGain);
+                    osc.start(now + i * 0.14);
+                    osc.stop(now + i * 0.14 + 0.1);
+                });
+            }
+
+            // Звук підбору ремкомплекту
+            playRepair() {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                [440, 554.37, 659.25].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                    gain.gain.setValueAtTime(0.28, now + i * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.09 + 0.2);
+                    osc.connect(gain);
+                    gain.connect(this.masterGain);
+                    osc.start(now + i * 0.09);
+                    osc.stop(now + i * 0.09 + 0.2);
+                });
+            }
+
+            // Звук рикошету / пробиття важкої броні
+            playArmorHit(pan = 0) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const panner = this.createPanner(pan);
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(140, now + 0.25);
+                gain.gain.setValueAtTime(0.45, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                osc.connect(gain);
+                gain.connect(panner);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * ІГРОВА ЛОГІКА ТА УПРАВЛІННЯ VOICEOVER
+         * ============================================================================
+         */
+        const GRID_SIZE = 8;
+        // Напрямки: 0 = Північ (Вгору), 1 = Схід (Праворуч), 2 = Південь (Вниз), 3 = Захід (Ліворуч)
+        const DIRECTIONS = [
+            { name: 'Північ', dx: 0, dy: -1, arrow: '▲' },
+            { name: 'Схід', dx: 1, dy: 0, arrow: '▶' },
+            { name: 'Південь', dx: 0, dy: 1, arrow: '▼' },
+            { name: 'Захід', dx: -1, dy: 0, arrow: '◀' }
+        ];
+
+        // Типи клітинок: 0 = порожньо, 1 = цегла, 2 = бетон, 3 = ремкомплект, 4 = міна, 5 = кущі, 6 = радіомаяк
+        const CELL_EMPTY = 0;
+        const CELL_BRICK = 1;
+        const CELL_STEEL = 2;
+        const CELL_REPAIR = 3;
+        const CELL_MINE = 4;
+        const CELL_BUSH = 5;
+        const CELL_BEACON = 6;
+        const CELL_BUNKER = 7;
+
+        const ENEMY_ROLES = ['hunter', 'flanker', 'ambusher', 'rusher'];
+        const ROLE_LABELS = {
+            hunter: 'мисливець',
+            flanker: 'фланговик',
+            ambusher: 'засадник',
+            rusher: 'берсерк'
+        };
+
+        const sound = new SoundEngine();
+
+        // Стан гри
+        let state = {
+            isPlaying: false,
+            isMapOpen: false,
+            level: 1,
+            mission: { type: 'destroy', turnsLeft: 0, beacon: null, reinforcementSpawned: false },
+            player: { x: 3, y: 7, dir: 0, hp: 100, ammo: 2, maxAmmo: 2, repairKits: 0, drones: 5 },
+            enemies: [],
+            grid: [],
+            scouted: [],
+            gameOver: false
+        };
+
+        // Посилання на DOM-елементи
+        const srAssertive1 = document.getElementById('sr-assertive-1');
+        const srAssertive2 = document.getElementById('sr-assertive-2');
+        const srPolite = document.getElementById('sr-polite');
+        let assertiveToggle = false;
+        const gridContainer = document.getElementById('grid-container');
+        const gameBoardWrapper = document.getElementById('game-board-wrapper');
+        const btnFire = document.getElementById('btn-fire');
+        const btnRepair = document.getElementById('btn-repair');
+        const btnDrone = document.getElementById('btn-drone');
+        const btnMap = document.getElementById('btn-map');
+
+        // Надійне озвучення повідомлень для VoiceOver на iOS Safari
+        let lastMessage = '';
+        let lastSpeakAt = 0;
+        function plural(n, one, few, many) {
+            const m = n % 100, d = n % 10;
+            if (m >= 11 && m <= 14) return many;
+            if (d === 1) return one;
+            if (d >= 2 && d <= 4) return few;
+            return many;
+        }
+        function speak(text, priority = 'assertive') {
+            if (typeof state !== 'undefined' && state.custom && state.custom.mission) {
+                text = text.replace(/Перемога на рівні \d+!/, 'Перемога!').replace('для наступного рівня', 'для нового бою');
+            }
+            lastMessage = text;
+            lastSpeakAt = Date.now();
+            if (priority === 'polite') {
+                srPolite.textContent = '';
+                setTimeout(() => {
+                    srPolite.textContent = text;
+                }, 90);
+                return;
+            }
+            assertiveToggle = !assertiveToggle;
+            const activeNode = assertiveToggle ? srAssertive1 : srAssertive2;
+            const inactiveNode = assertiveToggle ? srAssertive2 : srAssertive1;
+            inactiveNode.textContent = '';
+            activeNode.textContent = '';
+            setTimeout(() => {
+                activeNode.textContent = text;
+            }, 90);
+        }
+
+        // Людяний опис типу ворожого танка (броня + тактична роль)
+        function describeEnemyType(enemy) {
+            const roleName = ROLE_LABELS[enemy.role] || '';
+            if (enemy.maxHp > 1) {
+                if (enemy.hp > 1) {
+                    return `важкий танк ${roleName} (потрібно 2 влучання)`.trim();
+                }
+                return `пошкоджений важкий танк ${roleName} (залишився 1 постріл)`.trim();
+            }
+            return `легкий танк ${roleName}`.trim();
+        }
+
+        // Генерація унікальної карти рівня та різних ролей ворогів
+        function initLevel(levelNum = 1, custom = null) {
+            state.custom = custom;
+            airInit();
+            state.intel = { x: 0, y: 0, turns: 0 };
+            state.level = levelNum;
+            state.gameOver = false;
+
+            const startBottom = Math.random() > 0.35;
+            const px = Math.floor(Math.random() * 6) + 1;
+            const py = startBottom ? (6 + Math.floor(Math.random() * 2)) : Math.floor(Math.random() * 2);
+            const pDir = startBottom ? 0 : 2;
+            state.player = { x: px, y: py, dir: pDir, hp: 100, ammo: 2, maxAmmo: 2, repairKits: 0, drones: 5 };
+
+            state.grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(CELL_EMPTY));
+            state.scouted = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(false));
+            // Стартова клітинка та сусідні вважаються розвіданими
+            for (let dy = -1; dy <= 1; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                    const sx = px + dx;
+                    const sy = py + dy;
+                    if (sx >= 0 && sx < GRID_SIZE && sy >= 0 && sy < GRID_SIZE) {
+                        state.scouted[sy][sx] = true;
+                    }
+                }
+            }
+
+            const isReserved = (x, y) => Math.abs(x - px) <= 1 && Math.abs(y - py) <= 1;
+
+            const placeRandom = (type, count, minDistFromPlayer = 2) => {
+                let placed = 0;
+                let attempts = 0;
+                while (placed < count && attempts < 100) {
+                    attempts++;
+                    const rx = Math.floor(Math.random() * GRID_SIZE);
+                    const ry = Math.floor(Math.random() * GRID_SIZE);
+                    const dist = Math.abs(rx - px) + Math.abs(ry - py);
+                    if (state.grid[ry][rx] === CELL_EMPTY && !isReserved(rx, ry) && dist >= minDistFromPlayer) {
+                        state.grid[ry][rx] = type;
+                        placed++;
+                    }
+                }
+            };
+
+            placeRandom(CELL_STEEL, 2 + Math.floor(Math.random() * 3), 2);
+            placeRandom(CELL_BRICK, 6 + Math.floor(Math.random() * 5), 2);
+            placeRandom(CELL_BUSH, 4 + Math.floor(Math.random() * 4), 1);
+            placeRandom(CELL_MINE, 2 + Math.min(3, Math.floor(levelNum / 2)), 3);
+            placeRandom(CELL_REPAIR, 2, 3);
+
+            // Визначення типу бойового завдання для рівня
+            const missionPool = levelNum === 1 ? ['destroy', 'beacon'] : ['destroy', 'beacon', 'survive'];
+            const missionType = (custom && custom.mission) || missionPool[(levelNum - 1) % missionPool.length];
+            state.mission = {
+                type: missionType,
+                turnsLeft: missionType === 'survive' ? 8 : 0,
+                beacon: null,
+                reinforcementSpawned: false,
+                bunker: null,
+                bunkerHp: 3,
+                ewDown: false
+            };
+
+            if (missionType === 'beacon') {
+                let bx = Math.floor(Math.random() * GRID_SIZE);
+                let by = startBottom ? 0 : (GRID_SIZE - 1);
+                for (let attempt = 0; attempt < 40; attempt++) {
+                    const tx = Math.floor(Math.random() * GRID_SIZE);
+                    const ty = startBottom ? Math.floor(Math.random() * 2) : (GRID_SIZE - 1 - Math.floor(Math.random() * 2));
+                    if (Math.abs(tx - px) + Math.abs(ty - py) >= 5 && state.grid[ty][tx] !== CELL_STEEL) {
+                        bx = tx;
+                        by = ty;
+                        break;
+                    }
+                }
+                state.grid[by][bx] = CELL_BEACON;
+                state.mission.beacon = { x: bx, y: by };
+                if (bfsFirstStep(px, py, bx, by, true) === -1) {
+                    for (let yy = 0; yy < GRID_SIZE; yy++) for (let xx = 0; xx < GRID_SIZE; xx++) {
+                        if (state.grid[yy][xx] === CELL_STEEL) state.grid[yy][xx] = CELL_BRICK;
+                    }
+                }
+            }
+
+            if (missionType === 'ew') {
+                state.player.drones = 1 + Math.floor(Math.random() * 3);
+                let bx = 1, by = startBottom ? 0 : GRID_SIZE - 1;
+                for (let attempt = 0; attempt < 40; attempt++) {
+                    const tx = 1 + Math.floor(Math.random() * (GRID_SIZE - 2));
+                    const ty = startBottom ? Math.floor(Math.random() * 2) : (GRID_SIZE - 1 - Math.floor(Math.random() * 2));
+                    if (Math.abs(tx - px) + Math.abs(ty - py) >= 5 && state.grid[ty][tx] !== CELL_STEEL) { bx = tx; by = ty; break; }
+                }
+                state.grid[by][bx] = CELL_BUNKER;
+                state.mission.bunker = { x: bx, y: by };
+                const guardDy = startBottom ? 1 : -1;
+                [[-1, 0], [1, 0], [0, guardDy]].forEach(([gdx, gdy]) => {
+                    const gx = bx + gdx, gy = by + gdy;
+                    if (gx >= 0 && gx < GRID_SIZE && gy >= 0 && gy < GRID_SIZE && state.grid[gy][gx] === CELL_EMPTY && Math.random() < 0.7) state.grid[gy][gx] = CELL_BRICK;
+                });
+                if (bfsFirstStep(px, py, bx, by, true) === -1) {
+                    for (let yy = 0; yy < GRID_SIZE; yy++) for (let xx = 0; xx < GRID_SIZE; xx++) {
+                        if (state.grid[yy][xx] === CELL_STEEL) state.grid[yy][xx] = CELL_BRICK;
+                    }
+                }
+            }
+
+            const squad = custom && custom.squad;
+            const enemyCount = squad ? squad.length : ((custom && custom.count) || Math.min(5, 2 + levelNum));
+            state.enemies = [];
+            let enemyAttempts = 0;
+
+            while (state.enemies.length < enemyCount && enemyAttempts < 120) {
+                enemyAttempts++;
+                const ex = Math.floor(Math.random() * GRID_SIZE);
+                const ey = startBottom ? Math.floor(Math.random() * 3) : (5 + Math.floor(Math.random() * 3));
+                const dist = Math.abs(ex - px) + Math.abs(ey - py);
+                const occupied = state.enemies.some(e => e.x === ex && e.y === ey);
+                const isBeaconCell = state.grid[ey][ex] === CELL_BEACON;
+
+                if (dist >= 4 && !occupied && !isBeaconCell && state.grid[ey][ex] === CELL_EMPTY) {
+                    state.grid[ey][ex] = CELL_EMPTY;
+                    const heavyMode = custom && custom.heavy;
+                    const slot = squad ? squad[state.enemies.length] : null;
+                    const isHeavy = slot ? slot.heavy : heavyMode === 'heavy' ? true : heavyMode === 'light' ? false : ((state.enemies.length % 2 === 1) || (levelNum > 1 && Math.random() > 0.5));
+                    const role = slot ? slot.role : ENEMY_ROLES[Math.floor(Math.random() * ENEMY_ROLES.length)];
+                    state.enemies.push({
+                        id: state.enemies.length + 1,
+                        x: ex,
+                        y: ey,
+                        dir: startBottom ? 2 : 0,
+                        hp: isHeavy ? 2 : 1,
+                        maxHp: isHeavy ? 2 : 1,
+                        role: role,
+                        alertTurns: 0
+                    });
+                }
+            }
+
+            updateUI();
+            renderGrid();
+            const startDirName = DIRECTIONS[pDir].name;
+            const enemiesListText = state.enemies
+                .map(e => describeEnemyType(e).replace(' (потрібно 2 влучання)', ''))
+                .join(', ');
+
+            let missionBrief = `Завдання: зачистка сектору — знищити всі ворожі танки.`;
+            if (missionType === 'beacon') {
+                const bRel = getRelativePosition(state.mission.beacon.x, state.mission.beacon.y);
+                setTimeout(() => sound.playBeaconPing(bRel.pan, bRel.distance), 350);
+                missionBrief = `Завдання: евакуація — дістатися до радіомаяка (${bRel.relativeText}).`;
+            } else if (missionType === 'survive') {
+                missionBrief = `Завдання: утримання позиції — вижити ${state.mission.turnsLeft} ${plural(state.mission.turnsLeft, 'хід', 'ходи', 'ходів')} під натиском ворога.`;
+            }
+
+            if (missionType === 'ew') {
+                missionBrief = `Завдання: придушення РЕБ — знищити бункер радіоелектронної боротьби, потрібно 3 влучання. Бункер не стріляє. Коли він впаде, мережа перешкод зникне, і наші БПЛА знищать решту ворогів. Через перешкоди дрон працює нестійко.${ewHint(350)}`;
+            }
+            speak(`${(custom && custom.mission) ? 'Власний бій.' : 'Рівень ' + levelNum + '.'} ${missionBrief} Курс ${startDirName}. ${getSurroundingsText()} Ворогів (${state.enemies.length}): ${enemiesListText}.`);
+        }
+
+        // Оновлення індикатора кнопки вогню, дрона, карти та запасного ремонту
+        function updateUI() {
+            const ewJam = state.mission && state.mission.type === 'ew' && !state.mission.ewDown;
+            btnFire.setAttribute('aria-label', state.player.ammo === 0
+                ? 'Перезарядити гармату: снарядів немає'
+                : `Вогонь з гармати, снарядів: ${state.player.ammo}`);
+            if (state.player.ammo === 0) {
+                btnFire.textContent = '🔄 ПЕРЕЗАРЯДИТИ';
+                btnFire.className = 'col-span-2 py-5 bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-slate-950 font-black text-lg tracking-wider rounded-xl shadow-lg border-b-4 border-amber-800 active:border-b-0';
+            } else {
+                btnFire.textContent = '🔥 ВОГОНЬ!';
+                btnFire.className = 'col-span-2 py-5 bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-black text-xl tracking-wider rounded-xl shadow-lg border-b-4 border-rose-800 active:border-b-0';
+            }
+
+            if (state.player.repairKits > 0) {
+                btnRepair.classList.remove('hidden');
+                btnRepair.innerHTML = `<span>🔧 РЕМОНТ (${state.player.repairKits})</span>`;
+                btnRepair.setAttribute('aria-label', `Ремонт: використати запасний ремкомплект (у резерві: ${state.player.repairKits})`);
+            } else {
+                if (document.activeElement === btnRepair) btnFire.focus();
+                btnRepair.classList.add('hidden');
+            }
+
+            btnDrone.innerHTML = `<span>🛸 ДРОН (${ewJam ? '?' : state.player.drones})</span>`;
+            if (state.player.drones <= 0) {
+                btnDrone.className = 'py-3.5 px-2 bg-slate-800 text-slate-400 font-extrabold text-sm rounded-xl border border-slate-700 flex items-center justify-center gap-1';
+                btnDrone.setAttribute('aria-label', 'Дрон-розвідник: заряди на цей рівень вичерпано (0 з 5)');
+            } else {
+                btnDrone.className = 'py-3.5 px-2 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-extrabold text-sm rounded-xl shadow flex items-center justify-center gap-1';
+                btnDrone.setAttribute('aria-label', `Тихий дрон-розвідник: перевірити 2 клітинки навколо танка без демаскування (зарядів: ${ewJam ? 'невідомо' : state.player.drones})`);
+            }
+
+            btnMap.setAttribute('aria-expanded', state.isMapOpen ? 'true' : 'false');
+        }
+
+        // Перемикання відображення тактичної карти (повноекранний режим без сторонніх елементів)
+        function toggleMap(forceState = null) {
+            if (!state.isPlaying) return;
+            sound.init();
+            state.isMapOpen = forceState !== null ? forceState : !state.isMapOpen;
+
+            const headerEl = document.getElementById('app-header');
+            const controlsEl = document.getElementById('controls-panel');
+
+            if (state.isMapOpen) {
+                headerEl.classList.add('hidden');
+                controlsEl.classList.add('hidden');
+                gameBoardWrapper.classList.remove('hidden');
+                gameBoardWrapper.classList.add('flex');
+                renderGrid();
+                updateUI();
+                const firstCell = gridContainer.querySelector('[role="gridcell"]');
+                if (firstCell) firstCell.focus();
+                speak('Тактичну карту розгорнуто на весь екран. Проводьте пальцем по сітці 8 на 8, знизу знаходиться кнопка Згорнути карту.');
+            } else {
+                gameBoardWrapper.classList.add('hidden');
+                gameBoardWrapper.classList.remove('flex');
+                headerEl.classList.remove('hidden');
+                controlsEl.classList.remove('hidden');
+                updateUI();
+                btnMap.focus();
+                speak('Тактичну карту згорнуто.');
+            }
+        }
+
+        // Розрахунок відносного напрямку, відстані та стерео-панорами від гравця до цілі
+        function getRelativePosition(targetX, targetY) {
+            const dx = targetX - state.player.x;
+            const dy = targetY - state.player.y;
+            const distance = Math.abs(dx) + Math.abs(dy);
+
+            let forward = 0;
+            let right = 0;
+            switch (state.player.dir) {
+                case 0: // Північ
+                    forward = -dy;
+                    right = dx;
+                    break;
+                case 1: // Схід
+                    forward = dx;
+                    right = dy;
+                    break;
+                case 2: // Південь
+                    forward = dy;
+                    right = -dx;
+                    break;
+                case 3: // Захід
+                    forward = -dx;
+                    right = -dy;
+                    break;
+            }
+
+            const pan = Math.max(-1, Math.min(1, right / 4));
+            const onLineOfFire = (right === 0 && forward > 0);
+
+            let dirParts = [];
+            if (forward > 0) dirParts.push(`попереду на ${forward}`);
+            else if (forward < 0) dirParts.push(`позаду на ${Math.abs(forward)}`);
+
+            if (right > 0) dirParts.push(`праворуч на ${right}`);
+            else if (right < 0) dirParts.push(`ліворуч на ${Math.abs(right)}`);
+
+            const relativeText = dirParts.length > 0
+                ? dirParts.join(', ') + (onLineOfFire ? ' (на лінії вогню!)' : '')
+                : 'впритул';
+
+            return { distance, pan, onLineOfFire, relativeText, forward, right };
+        }
+
+        // Опис об'єкта на конкретній клітинці карти
+        // Підказка та звук бункера РЕБ (поки він не знищений)
+        function ewHint(delay) {
+            if (!state.mission || state.mission.type !== 'ew' || state.mission.ewDown || !state.mission.bunker) return '';
+            const rel = getRelativePosition(state.mission.bunker.x, state.mission.bunker.y);
+            setTimeout(() => sound.playJamming(rel.pan, rel.distance), delay);
+            return ` Перешкоди РЕБ: ${rel.relativeText}.`;
+        }
+
+        function describeCell(cx, cy) {
+            if (cx < 0 || cx >= GRID_SIZE || cy < 0 || cy >= GRID_SIZE) return 'край карти';
+            const enemy = state.enemies.find(e => e.x === cx && e.y === cy);
+            if (enemy) return describeEnemyType(enemy);
+            const cell = state.grid[cy][cx];
+            if (cell === CELL_BRICK) return 'цегляна стіна';
+            if (cell === CELL_STEEL) return 'бетонний блок';
+            if (cell === CELL_MINE) return 'міна';
+            if (cell === CELL_REPAIR) return 'ремкомплект';
+            if (cell === CELL_BUSH) return 'густі кущі';
+            if (cell === CELL_BEACON) return 'радіомаяк евакуації';
+            if (cell === CELL_BUNKER) return 'бункер РЕБ';
+            return 'вільно';
+        }
+
+        // Огляд трьох сусідніх клітинок: попереду, ліворуч та праворуч від курсу танка
+        function getSurroundingsText() {
+            const fDir = DIRECTIONS[state.player.dir];
+            const lDir = DIRECTIONS[(state.player.dir + 3) % 4];
+            const rDir = DIRECTIONS[(state.player.dir + 1) % 4];
+
+            const ahead = describeCell(state.player.x + fDir.dx, state.player.y + fDir.dy);
+            const left = describeCell(state.player.x + lDir.dx, state.player.y + lDir.dy);
+            const right = describeCell(state.player.x + rDir.dx, state.player.y + rDir.dy);
+
+            return `Попереду ${ahead}, ліворуч ${left}, праворуч ${right}.`;
+        }
+
+        // Перевірка, чи є ворог на поточній лінії прицілу
+        function getLineOfSightTargetText() {
+            const dir = DIRECTIONS[state.player.dir];
+            for (let step = 1; step < GRID_SIZE; step++) {
+                const cx = state.player.x + dir.dx * step;
+                const cy = state.player.y + dir.dy * step;
+                if (cx < 0 || cx >= GRID_SIZE || cy < 0 || cy >= GRID_SIZE) break;
+                if (state.grid[cy][cx] === CELL_BUNKER) {
+                    setTimeout(() => sound.playRadarPing(0, step, true), 120);
+                    return ' Ціль на прицілі: бункер РЕБ!';
+                }
+                if (state.grid[cy][cx] === CELL_BRICK || state.grid[cy][cx] === CELL_STEEL) break;
+                const targetEnemy = state.enemies.find(e => e.x === cx && e.y === cy);
+                if (targetEnemy) {
+                    setTimeout(() => sound.playRadarPing(0, step, true), 120);
+                    return ` Ціль на прицілі: ${describeEnemyType(targetEnemy)}!`;
+                }
+            }
+            return '';
+        }
+
+        // ДІЯ 1: АКУСТИЧНИЙ РАДАР (Видає позицію ворогам — вони розвертаються на звук!)
+        function useRadar() {
+            if (!state.isPlaying || state.gameOver) return;
+            sound.init();
+
+            if (state.enemies.length === 0) {
+                if (state.mission.type === 'beacon' && state.mission.beacon) {
+                    const bRel = getRelativePosition(state.mission.beacon.x, state.mission.beacon.y);
+                    sound.playBeaconPing(bRel.pan, bRel.distance);
+                    speak(`Ворогів немає. Радіомаяк евакуації: ${bRel.relativeText}.`);
+                } else {
+                    speak('Ворогів не виявлено.');
+                }
+                return;
+            }
+
+            const scanned = state.enemies.map(e => ({
+                enemy: e,
+                info: getRelativePosition(e.x, e.y)
+            })).sort((a, b) => a.info.distance - b.info.distance);
+
+            scanned.forEach((item, index) => {
+                setTimeout(() => {
+                    sound.playRadarPing(item.info.pan, item.info.distance, item.info.onLineOfFire);
+                }, index * 260);
+            });
+
+            let nearbyAlerts = [];
+            if (state.mission.type === 'beacon' && state.mission.beacon) {
+                const bRel = getRelativePosition(state.mission.beacon.x, state.mission.beacon.y);
+                setTimeout(() => sound.playBeaconPing(bRel.pan, bRel.distance), scanned.length * 260);
+                nearbyAlerts.push(`Радіомаяк евакуації ${bRel.relativeText}`);
+            }
+
+            for (let cy = 0; cy < GRID_SIZE; cy++) {
+                for (let cx = 0; cx < GRID_SIZE; cx++) {
+                    if (state.grid[cy][cx] === CELL_MINE) {
+                        const rel = getRelativePosition(cx, cy);
+                        nearbyAlerts.push(`Міна ${rel.relativeText}`);
+                    } else if (state.grid[cy][cx] === CELL_REPAIR) {
+                        const rel = getRelativePosition(cx, cy);
+                        nearbyAlerts.push(`Ремкомплект ${rel.relativeText}`);
+                    }
+                }
+            }
+
+            state.enemies.forEach(enemy => {
+                enemy.alertTurns = 3;
+                enemy.seen = 2;
+                state.intel = { x: state.player.x, y: state.player.y, turns: 4 };
+                const dx = state.player.x - enemy.x;
+                const dy = state.player.y - enemy.y;
+                if (Math.abs(dx) > Math.abs(dy)) {
+                    enemy.dir = dx > 0 ? 1 : 3;
+                } else {
+                    enemy.dir = dy > 0 ? 2 : 0;
+                }
+            });
+
+            // Радар сканує та відкриває всю карту
+            for (let sy = 0; sy < GRID_SIZE; sy++) {
+                for (let sx = 0; sx < GRID_SIZE; sx++) {
+                    state.scouted[sy][sx] = true;
+                }
+            }
+            renderGrid();
+
+            const summary = scanned.map(s => {
+                const desc = describeEnemyType(s.enemy);
+                const capDesc = desc.charAt(0).toUpperCase() + desc.slice(1);
+                return `${capDesc}: ${s.info.relativeText}`;
+            }).join('. ');
+
+            const itemsSummary = nearbyAlerts.length > 0 ? ` Об'єкти: ${nearbyAlerts.join(', ')}.` : '';
+            enemyTurn(`Радар засік ворогів (${scanned.length}) та видав вашу позицію! ${summary}.${itemsSummary}`);
+        }
+
+        // ДІЯ 1.5: ТИХИЙ ДРОН-РОЗВІДНИК (Радіус 2 клітинки, ліміт 5 на рівень, НЕ видає позицію ворогам)
+        function useDrone() {
+            if (!state.isPlaying || state.gameOver) return;
+            sound.init();
+
+            if (state.player.drones <= 0) {
+                sound.playBump(true);
+                speak('Заряди дрона-розвідника на цей рівень вичерпано! Використовуйте акустичний радар або слухайте оточення.');
+                return;
+            }
+
+            state.player.drones -= 1;
+            updateUI();
+
+            const jam = state.mission.type === 'ew' && !state.mission.ewDown;
+            const left = jam ? 'невідомо' : state.player.drones;
+            if (jam && Math.random() < 0.3) {
+                sound.playBump(true);
+                speak(`Зв'язок із дроном втрачено через РЕБ — дрон не повернувся. Залишилось вильотів: ${left}.`, 'polite');
+                return;
+            }
+            const radius = jam ? 1 + Math.floor(Math.random() * 3) : 2;
+
+            const foundItems = [];
+            let pingIndex = 0;
+
+            for (let dy = -radius; dy <= radius; dy++) {
+                for (let dx = -radius; dx <= radius; dx++) {
+                    const sx = state.player.x + dx;
+                    const sy = state.player.y + dy;
+                    if (sx >= 0 && sx < GRID_SIZE && sy >= 0 && sy < GRID_SIZE) {
+                        state.scouted[sy][sx] = true;
+                    }
+                    if (dx === 0 && dy === 0) continue;
+                    const cx = state.player.x + dx;
+                    const cy = state.player.y + dy;
+                    if (cx < 0 || cx >= GRID_SIZE || cy < 0 || cy >= GRID_SIZE) continue;
+
+                    const rel = getRelativePosition(cx, cy);
+                    const enemy = state.enemies.find(e => e.x === cx && e.y === cy);
+                    const cell = state.grid[cy][cx];
+
+                    if (enemy) {
+                        const desc = describeEnemyType(enemy);
+                        const capDesc = desc.charAt(0).toUpperCase() + desc.slice(1);
+                        enemy.seen = 1;
+                        foundItems.push({ dist: rel.distance, text: `${capDesc}: ${rel.relativeText}`, pan: rel.pan, threat: true });
+                    } else if (cell === CELL_BEACON) {
+                        foundItems.push({ dist: rel.distance, text: `Радіомаяк евакуації: ${rel.relativeText}`, pan: rel.pan, threat: false });
+                    } else if (cell === CELL_BUNKER) {
+                        foundItems.push({ dist: rel.distance, text: `Бункер РЕБ: ${rel.relativeText}`, pan: rel.pan, threat: false });
+                    } else if (cell === CELL_MINE) {
+                        foundItems.push({ dist: rel.distance, text: `Міна: ${rel.relativeText}`, pan: rel.pan, threat: true });
+                    } else if (cell === CELL_REPAIR) {
+                        foundItems.push({ dist: rel.distance, text: `Ремкомплект: ${rel.relativeText}`, pan: rel.pan, threat: false });
+                    } else if (cell === CELL_BUSH) {
+                        foundItems.push({ dist: rel.distance, text: `Кущі (укриття): ${rel.relativeText}`, pan: rel.pan, threat: false });
+                    }
+                }
+            }
+
+            foundItems.sort((a, b) => a.dist - b.dist);
+
+            if (foundItems.length === 0) {
+                sound.playDroneScan(0, false);
+                renderGrid();
+                speak(`Дрон тихо облетів ${radius} ${plural(radius, 'клітинку', 'клітинки', 'клітинок')} навколо: ворогів, мін чи припасів поблизу немає. Залишилось дронів: ${left}.`, 'polite');
+                return;
+            }
+
+            foundItems.forEach(item => {
+                setTimeout(() => {
+                    sound.playDroneScan(item.pan, item.threat);
+                }, pingIndex * 180);
+                pingIndex++;
+            });
+
+            const summary = foundItems.map(i => i.text).join('. ');
+            renderGrid();
+            speak(`Тиха розвідка дроном (залишилось ${left}${jam ? `, зв'язок нестійкий, радіус ${radius}` : ''}): ${summary}.`, 'polite');
+        }
+
+        // ДІЯ 2: ОЗВУЧИТИ СТАТУС ТА ОТОЧЕННЯ
+        function announceStatus() {
+            if (!state.isPlaying) return;
+            sound.init();
+            const dir = DIRECTIONS[state.player.dir];
+            const surroundings = getSurroundingsText();
+            const kitsInfo = state.player.repairKits > 0 ? `, ремкомплектів у запасі: ${state.player.repairKits}` : '';
+
+            let missionInfo = `Завдання: знищити ворогів (${state.enemies.length}).`;
+            if (state.mission.type === 'beacon' && state.mission.beacon) {
+                const bRel = getRelativePosition(state.mission.beacon.x, state.mission.beacon.y);
+                sound.playBeaconPing(bRel.pan, bRel.distance);
+                missionInfo = `Завдання: дістатися до радіомаяка (${bRel.relativeText}).`;
+            } else if (state.mission.type === 'survive') {
+                missionInfo = `Завдання: протриматися ще ${state.mission.turnsLeft} ${plural(state.mission.turnsLeft, 'хід', 'ходи', 'ходів')}.`;
+            } else if (state.mission.type === 'ew') {
+                missionInfo = 'Завдання: знищити бункер РЕБ, потрібно 3 влучання.' + ewHint(0);
+            }
+
+            const inBush = state.grid[state.player.y][state.player.x] === CELL_BUSH ? ' Ви в кущах, танк замасковано.' : '';
+            speak(`${missionInfo} Позиція: рядок ${state.player.y + 1}, стовпець ${state.player.x + 1}.${inBush} Курс ${dir.name}. ${surroundings} Броня ${state.player.hp}%, снарядів ${state.player.ammo} з ${state.player.maxAmmo}, дронів ${state.player.drones}${kitsInfo}.`);
+        }
+
+        // ДІЯ 2.5: ВИКОРИСТАННЯ ВІДКЛАДЕНОГО РЕМКОМПЛЕКТУ З ЗАПАСУ
+        function useRepairKit() {
+            if (!state.isPlaying || state.gameOver) return;
+            sound.init();
+
+            if (state.player.repairKits <= 0) {
+                speak('У запасі немає ремкомплектів.');
+                return;
+            }
+            if (state.player.hp >= 100) {
+                speak(`Броня вже ціла (100%). Ремкомплектів у запасі: ${state.player.repairKits}.`);
+                return;
+            }
+
+            state.player.repairKits -= 1;
+            state.player.hp = Math.min(100, state.player.hp + 35);
+            sound.playRepair();
+            updateUI();
+            enemyTurn(`Використано запасний ремкомплект! Броня відновлена до ${state.player.hp}%. Залишилось комплектів: ${state.player.repairKits}.`);
+        }
+
+        // ДІЯ 3: ПОВОРОТ ТАНКА
+        function turnPlayer(delta) {
+            if (!state.isPlaying || state.gameOver) return;
+            sound.init();
+            state.player.dir = (state.player.dir + delta + 4) % 4;
+            sound.playTurn(delta > 0 ? 0.6 : -0.6);
+            updateUI();
+            renderGrid();
+
+            const dir = DIRECTIONS[state.player.dir];
+            const targetWarning = getLineOfSightTargetText();
+
+            speak(`Курс: ${dir.name}.${targetWarning} ${getSurroundingsText()}`);
+        }
+
+        // ДІЯ 4: РУХ ВПЕРЕД АБО НАЗАД (stepDir = 1 вперед, -1 назад)
+        function movePlayer(stepDir = 1) {
+            if (!state.isPlaying || state.gameOver) return;
+            sound.init();
+
+            const dir = DIRECTIONS[state.player.dir];
+            const nx = state.player.x + dir.dx * stepDir;
+            const ny = state.player.y + dir.dy * stepDir;
+            const moveLabel = stepDir > 0 ? 'Вперед.' : 'Назад.';
+
+            // Перевірка меж поля
+            if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) {
+                sound.playBump(true);
+                speak(`Упор в край карти. ${getSurroundingsText()}`);
+                return;
+            }
+
+            // Перевірка перешкод
+            const cell = state.grid[ny][nx];
+            if (cell === CELL_BRICK) {
+                sound.playBump(false);
+                speak(`Перешкода: цегляна стіна. ${getSurroundingsText()}`);
+                return;
+            }
+            if (cell === CELL_STEEL) {
+                sound.playBump(true);
+                speak(`Перешкода: бетонний блок. ${getSurroundingsText()}`);
+                return;
+            }
+            if (cell === CELL_BUNKER) {
+                sound.playBump(true);
+                speak(`Перешкода: бункер РЕБ. ${getSurroundingsText()}`);
+                return;
+            }
+
+            // Перевірка зіткнення з ворогом
+            const blockingEnemy = state.enemies.find(e => e.x === nx && e.y === ny);
+            if (blockingEnemy) {
+                sound.playBump(true);
+                speak(`Шлях блокує ${describeEnemyType(blockingEnemy)}!`);
+                return;
+            }
+
+            // Успішний рух
+            state.player.x = nx;
+            state.player.y = ny;
+            sound.playMove();
+
+            // Відкриваємо клітинку під танком та впритул навколо
+            for (let dy = -1; dy <= 1; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                    const sx = nx + dx;
+                    const sy = ny + dy;
+                    if (sx >= 0 && sx < GRID_SIZE && sy >= 0 && sy < GRID_SIZE) {
+                        state.scouted[sy][sx] = true;
+                    }
+                }
+            }
+
+            let eventNote = '';
+
+            // Перевірка досягнення радіомаяка евакуації
+            if (cell === CELL_BEACON) {
+                state.gameOver = true;
+                updateUI();
+                renderGrid();
+                setTimeout(() => sound.playVictory(), 250);
+                speak(`${moveLabel} Ви дісталися до радіомаяка! Евакуація успішна! Перемога на рівні ${state.level}! Натисніть будь-яку кнопку для наступного рівня.`);
+                return;
+            }
+
+            // Перевірка бонусів або мін на новій клітинці
+            if (cell === CELL_REPAIR) {
+                state.grid[ny][nx] = CELL_EMPTY;
+                if (state.player.hp < 100) {
+                    state.player.hp = Math.min(100, state.player.hp + 35);
+                    setTimeout(() => sound.playRepair(), 150);
+                    eventNote = ` Підібрано ремкомплект! Броня відновлена до ${state.player.hp}%.`;
+                } else {
+                    state.player.repairKits += 1;
+                    setTimeout(() => sound.playRepair(), 150);
+                    eventNote = ` Броня ціла — ремкомплект відкладено в запас (у резерві: ${state.player.repairKits}).`;
+                }
+            } else if (cell === CELL_MINE) {
+                state.grid[ny][nx] = CELL_EMPTY;
+                state.player.hp = Math.max(0, state.player.hp - 40);
+                setTimeout(() => sound.playExplosion(0, 0.9), 120);
+                eventNote = ` Вибух міни! Броня ${state.player.hp}%.`;
+                if (state.player.hp <= 0) {
+                    state.gameOver = true;
+                    updateUI();
+                    renderGrid();
+                    speak(`${moveLabel}${eventNote} Ваш танк знищено! Натисніть будь-яку кнопку для нової гри.`);
+                    return;
+                }
+            } else if (cell === CELL_BUSH) {
+                setTimeout(() => sound.playBush(), 120);
+                eventNote = ' Ви заїхали в густі кущі — танк замасковано.';
+            }
+
+            let beaconHint = '';
+            if (state.mission.type === 'beacon' && state.mission.beacon) {
+                const bRel = getRelativePosition(state.mission.beacon.x, state.mission.beacon.y);
+                setTimeout(() => sound.playBeaconPing(bRel.pan, bRel.distance), 220);
+                beaconHint = ` Радіомаяк: ${bRel.relativeText}.`;
+            }
+
+            const surroundings = getSurroundingsText();
+            beaconHint += ewHint(220);
+            const targetWarning = getLineOfSightTargetText();
+            const resultMsg = `${moveLabel} ${surroundings}${targetWarning}${eventNote}${beaconHint}`;
+
+            enemyTurn(resultMsg);
+        }
+
+        // ДІЯ 5: ПОСТРІЛ АБО ПЕРЕЗАРЯДКА
+        function firePlayer() {
+            if (!state.isPlaying || state.gameOver) return;
+            sound.init();
+
+            if (state.player.ammo === 0) {
+                state.player.ammo = state.player.maxAmmo;
+                sound.playReload();
+                updateUI();
+                enemyTurn(`Гармату перезаряджено (${state.player.ammo} снаряди).`);
+                return;
+            }
+
+            state.player.ammo -= 1;
+            state.intel = { x: state.player.x, y: state.player.y, turns: 3 };
+            sound.playShot(0, 0.85);
+            updateUI();
+
+            const dir = DIRECTIONS[state.player.dir];
+            let cx = state.player.x;
+            let cy = state.player.y;
+            let hitMsg = `Постріл у напрямку ${dir.name} — снаряд пролетів повз.`;
+
+            for (let step = 1; step < GRID_SIZE; step++) {
+                cx += dir.dx;
+                cy += dir.dy;
+
+                if (cx < 0 || cx >= GRID_SIZE || cy < 0 || cy >= GRID_SIZE) break;
+
+                const targetEnemy = state.enemies.find(e => e.x === cx && e.y === cy);
+                if (targetEnemy) {
+                    targetEnemy.hp -= 1;
+                    if (targetEnemy.hp <= 0) {
+                        const killedDesc = describeEnemyType(targetEnemy);
+                        state.enemies = state.enemies.filter(e => e !== targetEnemy);
+                        setTimeout(() => sound.playExplosion(0, 0.9), 200);
+                        hitMsg = `Пряме влучання! Знищено ціль: ${killedDesc}! Залишилось ворогів: ${state.enemies.length}.`;
+                    } else {
+                        setTimeout(() => sound.playArmorHit(0), 200);
+                        hitMsg = `Влучання! Пробито броню (${describeEnemyType(targetEnemy)}).`;
+                    }
+                    break;
+                }
+
+                const cell = state.grid[cy][cx];
+                if (cell === CELL_BRICK) {
+                    state.grid[cy][cx] = CELL_EMPTY;
+                    setTimeout(() => sound.playExplosion(0, 0.6), 180);
+                    hitMsg = `Снаряд зруйнував цегляну стіну.`;
+                    break;
+                }
+                if (cell === CELL_STEEL) {
+                    setTimeout(() => sound.playArmorHit(0), 180);
+                    hitMsg = `Рикошет! Снаряд не пробив бетонний блок.`;
+                    break;
+                }
+                if (cell === CELL_BUNKER) {
+                    state.mission.bunkerHp -= 1;
+                    if (state.mission.bunkerHp <= 0) {
+                        state.grid[cy][cx] = CELL_EMPTY;
+                        state.mission.ewDown = true;
+                        state.enemies = [];
+                        setTimeout(() => sound.playExplosion(0, 1), 180);
+                        hitMsg = 'Бункер РЕБ знищено! Мережа перешкод впала — наші БПЛА знищують решту ворожих танків.';
+                    } else {
+                        setTimeout(() => sound.playArmorHit(0), 180);
+                        hitMsg = `Влучання в бункер РЕБ! Залишилось влучань: ${state.mission.bunkerHp}.`;
+                    }
+                    break;
+                }
+                if (cell === CELL_MINE) {
+                    state.grid[cy][cx] = CELL_EMPTY;
+                    setTimeout(() => sound.playExplosion(0, 0.85), 180);
+                    hitMsg = `Снаряд підірвав ворожу міну!`;
+                    break;
+                }
+            }
+
+            if (state.player.ammo === 0) {
+                hitMsg += ' Боєкомплект порожній — натисніть Вогонь для перезарядки.';
+            }
+
+            if ((state.enemies.length === 0 && state.mission.type === 'destroy') || (state.mission.type === 'ew' && state.mission.ewDown)) {
+                state.gameOver = true;
+                updateUI();
+                renderGrid();
+                setTimeout(() => sound.playVictory(), 450);
+                speak(`${hitMsg} Перемога на рівні ${state.level}! Натисніть будь-яку кнопку для наступного рівня.`);
+                return;
+            }
+
+            enemyTurn(hitMsg);
+        }
+
+        // ХІД ВОРОГІВ
+        // Найкоротший шлях (BFS): повертає напрямок першого кроку або -1
+        function bfsFirstStep(sx, sy, tx, ty, breakBricks) {
+            if (sx === tx && sy === ty) return -1;
+            const seen = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(false));
+            seen[sy][sx] = true;
+            const queue = [];
+            for (let d = 0; d < 4; d++) queue.push({ x: sx + DIRECTIONS[d].dx, y: sy + DIRECTIONS[d].dy, first: d });
+            while (queue.length) {
+                const c = queue.shift();
+                if (c.x < 0 || c.x >= GRID_SIZE || c.y < 0 || c.y >= GRID_SIZE || seen[c.y][c.x]) continue;
+                const cell = state.grid[c.y][c.x];
+                if (cell === CELL_STEEL || cell === CELL_MINE || (cell === CELL_BRICK && !breakBricks)) continue;
+                seen[c.y][c.x] = true;
+                if (c.x === tx && c.y === ty) return c.first;
+                for (let d = 0; d < 4; d++) queue.push({ x: c.x + DIRECTIONS[d].dx, y: c.y + DIRECTIONS[d].dy, first: c.first });
+            }
+            return -1;
+        }
+
+        // ---------- Повітряні удари ----------
+        function airInit() {
+            const mode = document.getElementById('sel-air').value;
+            state.air = {
+                mode,
+                left: mode === 'rare' ? 1 : mode === 'often' ? 3 : 0,
+                countdown: mode === 'rare' ? 6 + Math.floor(Math.random() * 7) : 5 + Math.floor(Math.random() * 4),
+                pending: null
+            };
+        }
+        function airTurn() {
+            const a = state.air;
+            const out = [];
+            if (!a || a.mode === 'off') return out;
+            if (a.pending) {
+                const c = a.pending;
+                c.turns -= 1;
+                if (c.turns > 0) {
+                    setTimeout(() => sound.playAirRaid(c.pan), 150);
+                    out.push('Тривога! Повітряний удар через один хід — залишайте зону!');
+                } else {
+                    a.pending = null;
+                    a.left -= 1;
+                    a.countdown = 5 + Math.floor(Math.random() * 5);
+                    [0, 1, 2].forEach(i => setTimeout(() => sound.playExplosion(c.pan * (1 - i * 0.4), 1), 150 + i * 230));
+                    if (Math.abs(state.player.x - c.x) <= 1 && Math.abs(state.player.y - c.y) <= 1) {
+                        state.player.hp = Math.max(0, state.player.hp - 30);
+                        out.push(`Повітряний удар! Влучання у ваш танк (-30%). Броня ${state.player.hp}%.`);
+                    } else {
+                        out.push('Повітряний удар пройшов повз — ви встигли покинути зону.');
+                    }
+                }
+                return out;
+            }
+            if (a.left > 0) {
+                a.countdown -= 1;
+                if (a.countdown <= 0) {
+                    const pan = (Math.random() > 0.5 ? 1 : -1) * 0.8;
+                    a.pending = { x: state.player.x, y: state.player.y, turns: 2, pan };
+                    setTimeout(() => sound.playAirRaid(pan), 150);
+                    out.push(`Тривога! Повітряний удар по вашій позиції (рядок ${state.player.y + 1}, стовпець ${state.player.x + 1}) через два ходи. Відійдіть щонайменше на дві клітинки.`);
+                }
+            }
+            return out;
+        }
+
+        // Чи бачить ворог гравця по прямій (з урахуванням перешкод і кущів)
+        function enemyLineOfSight(enemy, hidden, rel) {
+            let dir = -1;
+            if (enemy.x === state.player.x) dir = enemy.y < state.player.y ? 2 : 0;
+            else if (enemy.y === state.player.y) dir = enemy.x < state.player.x ? 1 : 3;
+            let canSee = false;
+            if (dir !== -1) {
+                const d = DIRECTIONS[dir];
+                let clear = true;
+                let cx = enemy.x + d.dx;
+                let cy = enemy.y + d.dy;
+                while (cx !== state.player.x || cy !== state.player.y) {
+                    const cell = state.grid[cy][cx];
+                    if (cell === CELL_BRICK || cell === CELL_STEEL || cell === CELL_BUSH || cell === CELL_BUNKER ||
+                        state.enemies.some(o => o !== enemy && o.x === cx && o.y === cy)) {
+                        clear = false;
+                        break;
+                    }
+                    cx += d.dx;
+                    cy += d.dy;
+                }
+                if (clear && (!hidden || rel.distance === 1 || enemy.alertTurns > 0)) canSee = true;
+            }
+            return { canSee, dir };
+        }
+
+        function enemyTurn(playerActionMsg) {
+            let enemyEvents = [];
+            state.enemies.forEach(e => { e.seen = Math.max(0, (e.seen || 0) - 1); });
+            enemyEvents.push(...airTurn());
+            const playerHiddenInBush = (state.grid[state.player.y][state.player.x] === CELL_BUSH);
+
+            // Спільне бачення: хто помітив гравця — передає позицію всім
+            if (!state.intel) state.intel = { x: 0, y: 0, turns: 0 };
+            let spotter = null;
+            state.enemies.forEach(en => {
+                if (spotter) return;
+                const man = Math.abs(en.x - state.player.x) + Math.abs(en.y - state.player.y);
+                if ((man <= 2 && (!playerHiddenInBush || man <= 1)) || enemyLineOfSight(en, playerHiddenInBush, getRelativePosition(en.x, en.y)).canSee) spotter = en;
+            });
+            const wasAware = state.intel.turns > 0;
+            if (spotter) {
+                state.intel = { x: state.player.x, y: state.player.y, turns: 4 };
+                if (!wasAware && state.enemies.length > 1) {
+                    const sp = spotter;
+                    enemyEvents.push(`Ворог (${describeEnemyType(sp)}) помітив вас і передав вашу позицію іншим танкам!`);
+                    setTimeout(() => sound.playRadioBlip(getRelativePosition(sp.x, sp.y).pan), 200);
+                }
+            } else if (state.intel.turns > 0) {
+                state.intel.turns -= 1;
+            }
+
+            state.enemies.forEach(enemy => {
+                if (enemy.alertTurns > 0) enemy.alertTurns--;
+                const relToPlayer = getRelativePosition(enemy.x, enemy.y);
+
+                const los = enemyLineOfSight(enemy, playerHiddenInBush, relToPlayer);
+                const canSeePlayer = los.canSee;
+                const dirToPlayer = los.dir;
+
+                if (canSeePlayer) {
+                    if (enemy.dir === dirToPlayer) {
+                        setTimeout(() => {
+                            sound.playShot(relToPlayer.pan, 0.55);
+                            sound.playExplosion(0, 0.8);
+                        }, 320);
+
+                        const dmg = enemy.maxHp > 1 ? 45 : 30;
+                        state.player.hp = Math.max(0, state.player.hp - dmg);
+                        enemyEvents.push(`Увага! Влучання у ваш танк (-${dmg}%) від цілі (${describeEnemyType(enemy)})! Броня ${state.player.hp}%`);
+                    } else {
+                        enemy.dir = dirToPlayer;
+                        setTimeout(() => sound.playTurn(relToPlayer.pan), 250);
+                        enemyEvents.push(`Ворог (${describeEnemyType(enemy)}) прицілився у вас (${relToPlayer.relativeText})!`);
+                    }
+                    return;
+                }
+
+                // Мисливці завжди відстежують гравця; решта діють за переданою позицією
+                const aware = enemy.role === 'hunter' || enemy.alertTurns > 0 || state.intel.turns > 0;
+                let targetX = state.player.x;
+                let targetY = state.player.y;
+                if (state.intel.turns > 0) {
+                    targetX = state.intel.x;
+                    targetY = state.intel.y;
+                }
+
+                if (!aware) {
+                    if (enemy.role === 'ambusher') {
+                        targetX = enemy.x;
+                        targetY = enemy.y;
+                    } else {
+                        targetX = Math.max(0, Math.min(GRID_SIZE - 1, enemy.x + (Math.random() > 0.5 ? 2 : -2)));
+                        targetY = Math.max(0, Math.min(GRID_SIZE - 1, enemy.y + (Math.random() > 0.5 ? 2 : -2)));
+                    }
+                } else if (playerHiddenInBush && enemy.alertTurns === 0 && relToPlayer.distance > 2 && state.intel.turns === 0) {
+                    targetX = Math.max(0, Math.min(GRID_SIZE - 1, enemy.x + (Math.random() > 0.5 ? 2 : -2)));
+                    targetY = Math.max(0, Math.min(GRID_SIZE - 1, enemy.y + (Math.random() > 0.5 ? 2 : -2)));
+                } else if (enemy.role === 'flanker') {
+                    const pDir = DIRECTIONS[state.player.dir];
+                    targetX = Math.max(0, Math.min(GRID_SIZE - 1, targetX - pDir.dx * 2 + pDir.dy * 2));
+                    targetY = Math.max(0, Math.min(GRID_SIZE - 1, targetY - pDir.dy * 2 - pDir.dx * 2));
+                } else if (enemy.role === 'ambusher' && enemy.alertTurns === 0 && relToPlayer.distance > 4) {
+                    // Засідка: стоїть на місці, доки гравець не підійде ближче 5 клітинок
+                    targetX = enemy.x;
+                    targetY = enemy.y;
+                }
+
+                if (targetX === enemy.x && targetY === enemy.y) return;
+                const dx = targetX - enemy.x;
+                const dy = targetY - enemy.y;
+                const preferredDirs = [];
+
+                if (Math.abs(dx) >= Math.abs(dy)) {
+                    if (dx !== 0) preferredDirs.push(dx > 0 ? 1 : 3);
+                    if (dy !== 0) preferredDirs.push(dy > 0 ? 2 : 0);
+                } else {
+                    if (dy !== 0) preferredDirs.push(dy > 0 ? 2 : 0);
+                    if (dx !== 0) preferredDirs.push(dx > 0 ? 1 : 3);
+                }
+
+                const bfsDir = bfsFirstStep(enemy.x, enemy.y, targetX, targetY, enemy.role === 'rusher');
+                if (bfsDir !== -1) {
+                    const bi = preferredDirs.indexOf(bfsDir);
+                    if (bi >= 0) preferredDirs.splice(bi, 1);
+                    preferredDirs.unshift(bfsDir);
+                }
+                const fallbackDirs = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+                fallbackDirs.forEach(d => {
+                    if (!preferredDirs.includes(d)) preferredDirs.push(d);
+                });
+
+                for (let candidateDir of preferredDirs) {
+                    const d = DIRECTIONS[candidateDir];
+                    const nx = enemy.x + d.dx;
+                    const ny = enemy.y + d.dy;
+
+                    const isBlocked = (
+                        nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE ||
+                        state.grid[ny][nx] === CELL_STEEL ||
+                        state.grid[ny][nx] === CELL_MINE ||
+                        state.grid[ny][nx] === CELL_BRICK ||
+                        state.grid[ny][nx] === CELL_BUNKER ||
+                        (nx === state.player.x && ny === state.player.y) ||
+                        state.enemies.some(other => other !== enemy && other.x === nx && other.y === ny)
+                    );
+
+                    if (nx >= 0 && nx < GRID_SIZE && ny >= 0 && ny < GRID_SIZE && state.grid[ny][nx] === CELL_BRICK && (enemy.role === 'rusher' || candidateDir === preferredDirs[0])) {
+                        enemy.dir = candidateDir;
+                        state.grid[ny][nx] = CELL_EMPTY;
+                        setTimeout(() => {
+                            sound.playShot(relToPlayer.pan, 0.35);
+                            sound.playExplosion(relToPlayer.pan, 0.4);
+                        }, 280);
+                        enemyEvents.push(`Ворог (${describeEnemyType(enemy)}) пробиває стіну (${relToPlayer.relativeText})`);
+                        break;
+                    }
+
+                    if (!isBlocked) {
+                        enemy.dir = candidateDir;
+                        enemy.x = nx;
+                        enemy.y = ny;
+                        setTimeout(() => sound.playEnemyMove(relToPlayer.pan, relToPlayer.distance), 150);
+                        break;
+                    }
+                }
+            });
+
+            updateUI();
+            renderGrid();
+
+            if (state.player.hp <= 0) {
+                state.gameOver = true;
+                speak(`${playerActionMsg} ${enemyEvents.join(' ')} Ваш танк знищено! Гра закінчена. Натисніть будь-яку кнопку, щоб почати заново.`);
+                return;
+            }
+
+            // Перевірка прогресу місії «Утримання позиції»
+            if (state.mission.type === 'survive') {
+                state.mission.turnsLeft -= 1;
+
+                if (state.mission.turnsLeft <= 0) {
+                    state.gameOver = true;
+                    setTimeout(() => sound.playVictory(), 350);
+                    speak(`${playerActionMsg} ${enemyEvents.join(' ')} Час вийшов — ви втримали позицію! Перемога на рівні ${state.level}! Натисніть будь-яку кнопку для наступного рівня.`);
+                    return;
+                }
+
+                // Підкріплення ворогів на половині таймера
+                if (state.mission.turnsLeft === 4 && !state.mission.reinforcementSpawned) {
+                    state.mission.reinforcementSpawned = true;
+                    for (let attempt = 0; attempt < 50; attempt++) {
+                        const rx = Math.floor(Math.random() * GRID_SIZE);
+                        const ry = Math.floor(Math.random() * GRID_SIZE);
+                        const dist = Math.abs(rx - state.player.x) + Math.abs(ry - state.player.y);
+                        const occupied = state.enemies.some(e => e.x === rx && e.y === ry);
+                        if (dist >= 4 && !occupied && state.grid[ry][rx] === CELL_EMPTY) {
+                            const newEnemy = {
+                                id: Date.now(),
+                                x: rx,
+                                y: ry,
+                                dir: 0,
+                                hp: 1,
+                                maxHp: 1,
+                                role: 'rusher',
+                                alertTurns: 2
+                            };
+                            state.enemies.push(newEnemy);
+                            const relNew = getRelativePosition(rx, ry);
+                            setTimeout(() => sound.playRadarPing(relNew.pan, relNew.distance, false), 260);
+                            enemyEvents.push(`Увага! Прибуло підкріплення ворога (${describeEnemyType(newEnemy)}) ${relNew.relativeText}!`);
+                            renderGrid();
+                            break;
+                        }
+                    }
+                }
+
+                enemyEvents.push(`До кінця бою ${state.mission.turnsLeft === 1 ? 'залишився' : 'залишилось'} ${state.mission.turnsLeft} ${plural(state.mission.turnsLeft, 'хід', 'ходи', 'ходів')}.`);
+            }
+
+            const fullReport = enemyEvents.length > 0
+                ? `${playerActionMsg} ${enemyEvents.join(' ')}`
+                : playerActionMsg;
+
+            speak(fullReport);
+        }
+
+        // Візуальне та VoiceOver-відображення тактичної сітки 8×8
+        function renderGrid() {
+            if (!gridContainer || !state.isMapOpen) return;
+            gridContainer.innerHTML = '';
+            const rowEls = {};
+            const rowFor = (yy) => {
+                if (!rowEls[yy]) {
+                    const r = document.createElement('div');
+                    r.setAttribute('role', 'row');
+                    r.className = 'contents';
+                    gridContainer.appendChild(r);
+                    rowEls[yy] = r;
+                }
+                return rowEls[yy];
+            };
+            for (let y = 0; y < GRID_SIZE; y++) {
+                for (let x = 0; x < GRID_SIZE; x++) {
+                    const cellEl = document.createElement('div');
+                    cellEl.setAttribute('role', 'gridcell');
+                    cellEl.setAttribute('tabindex', '0');
+                    cellEl.className = 'rounded-lg flex items-center justify-center text-lg font-bold border border-slate-800/80 focus:outline-none focus:ring-2 focus:ring-amber-400 ';
+
+                    const isScouted = state.scouted[y] && state.scouted[y][x];
+                    const enemy = state.enemies.find(e => e.x === x && e.y === y);
+                    const cell = state.grid[y][x];
+                    const rel = getRelativePosition(x, y);
+                    const coordPrefix = `Рядок ${y + 1}, стовпець ${x + 1}`;
+                    const relSuffix = (x === state.player.x && y === state.player.y) ? '' : ` (${rel.relativeText})`;
+
+                    let cellDescription = '';
+
+                    if (state.player.x === x && state.player.y === y) {
+                        cellEl.className += 'bg-emerald-500 text-slate-950 shadow-md';
+                        cellEl.textContent = DIRECTIONS[state.player.dir].arrow;
+                        const inBush = cell === CELL_BUSH ? ', у кущах' : '';
+                        cellDescription = `${coordPrefix}: Ваш танк, курс ${DIRECTIONS[state.player.dir].name}${inBush}`;
+                    } else if (cell === CELL_BRICK) {
+                        cellEl.className += 'bg-amber-800/80 text-amber-200';
+                        cellEl.textContent = '🧱';
+                        cellDescription = `${coordPrefix}: Цегляна стіна${relSuffix}`;
+                    } else if (cell === CELL_STEEL) {
+                        cellEl.className += 'bg-slate-600 text-slate-200';
+                        cellEl.textContent = '⬜';
+                        cellDescription = `${coordPrefix}: Бетонний блок${relSuffix}`;
+                    } else if (cell === CELL_BUNKER && isScouted) {
+                        cellEl.className += 'bg-slate-700 border-amber-400 text-amber-300 radar-active';
+                        cellEl.textContent = '📡';
+                        cellDescription = `${coordPrefix}: Бункер РЕБ${relSuffix}`;
+                    } else if (cell === CELL_BEACON) {
+                        cellEl.className += 'bg-amber-500/30 border-amber-400 text-amber-300 radar-active';
+                        cellEl.textContent = '🚩';
+                        cellDescription = `${coordPrefix}: Радіомаяк евакуації${relSuffix}`;
+                    } else if (enemy && (enemy.seen || Math.max(Math.abs(x - state.player.x), Math.abs(y - state.player.y)) <= 1)) {
+                        cellEl.className += enemy.maxHp > 1 ? 'bg-rose-700 text-amber-200' : 'bg-rose-600 text-white';
+                        cellEl.textContent = enemy.hp > 1 ? '🛡️' : DIRECTIONS[enemy.dir].arrow;
+                        const desc = describeEnemyType(enemy);
+                        cellDescription = `${coordPrefix}: ${desc.charAt(0).toUpperCase() + desc.slice(1)}${relSuffix}`;
+                    } else if (cell === CELL_REPAIR && isScouted) {
+                        cellEl.className += 'bg-sky-900/80 text-sky-300';
+                        cellEl.textContent = '🔧';
+                        cellDescription = `${coordPrefix}: Ремкомплект${relSuffix}`;
+                    } else if (cell === CELL_MINE && isScouted) {
+                        cellEl.className += 'bg-orange-950/90 text-orange-400';
+                        cellEl.textContent = '💥';
+                        cellDescription = `${coordPrefix}: Міна${relSuffix}`;
+                    } else if (cell === CELL_BUSH) {
+                        cellEl.className += 'bg-teal-950/80 text-teal-400';
+                        cellEl.textContent = '🌿';
+                        cellDescription = `${coordPrefix}: Густі кущі${relSuffix}`;
+                    } else {
+                        cellEl.className += 'bg-slate-950/70';
+                        cellDescription = isScouted
+                            ? `${coordPrefix}: Вільно${relSuffix}`
+                            : `${coordPrefix}: Не розвідано${relSuffix}`;
+                    }
+
+                    const zone = state.air && state.air.pending;
+                    if (zone && Math.abs(x - zone.x) <= 1 && Math.abs(y - zone.y) <= 1) {
+                        cellEl.className += ' border-2 border-rose-800';
+                        cellDescription += ', зона удару';
+                    }
+                    cellEl.setAttribute('aria-label', cellDescription);
+                    rowFor(y).appendChild(cellEl);
+                }
+            }
+        }
+
+        function handlePostGameAction() {
+            if (!state.gameOver) return false;
+            if (Date.now() - lastSpeakAt < 1500) return true;
+            if (state.custom && state.custom.mission) {
+                initLevel(1, state.custom);
+            } else if (state.player.hp <= 0) {
+                initLevel(1, state.custom);
+            } else {
+                initLevel(state.level + 1, state.custom);
+            }
+            return true;
+        }
+
+        /**
+         * ============================================================================
+         * ПРИВ'ЯЗКА ПОДІЙ ДО КНОПОК ТА КЛАВІАТУРИ
+         * ============================================================================
+         */
+        document.getElementById('btn-start').addEventListener('click', () => {
+            tiltNeutral = null;
+            const battleOpts = buildBattleOptions();
+            if (battleOpts === false) return;
+            sound.init();
+            state.isPlaying = true;
+            state.isMapOpen = false;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('controls-panel').classList.remove('hidden');
+            initLevel(1, battleOpts);
+        });
+
+        let enemyTypeChoice = 'mixed';
+        function buildBattleOptions() {
+            const mission = document.getElementById('sel-mission').value;
+            const m = mission === 'series' ? null : mission;
+            if (document.getElementById('sel-squad').value === 'custom') {
+                const squad = [];
+                ['heavy', 'light'].forEach(hv => ENEMY_ROLES.forEach(r => {
+                    const n = parseInt(document.getElementById(`sq-${hv}-${r}`).value, 10) || 0;
+                    for (let i = 0; i < n; i++) squad.push({ role: r, heavy: hv === 'heavy' });
+                }));
+                if (squad.length === 0) { speak('Оберіть хоча б одного ворога у складі.'); return false; }
+                if (squad.length > 6) { speak(`Забагато ворогів: ${squad.length}. Максимум — 6.`); return false; }
+                return { mission: m, squad, heavy: 'mixed' };
+            }
+            const count = document.getElementById('sel-count').value;
+            const c = count === 'auto' ? null : parseInt(count, 10);
+            if (!m && !c && enemyTypeChoice === 'mixed') return null;
+            return { mission: m, count: c, heavy: enemyTypeChoice };
+        }
+        document.getElementById('sel-squad').addEventListener('change', (e) => {
+            const custom = e.target.value === 'custom';
+            document.getElementById('basic-opts').classList.toggle('hidden', custom);
+            document.getElementById('squad-panel').classList.toggle('hidden', !custom);
+            speak(custom ? 'Власний склад: оберіть кількість кожного типу, до 6 ворогів разом.' : 'Склад за рівнем.', 'polite');
+        });
+        const TYPE_BTNS = { heavy: ['type-heavy', 'Лише важкі'], light: ['type-light', 'Лише легкі'], mixed: ['type-mixed', 'Змішані'] };
+        Object.keys(TYPE_BTNS).forEach(key => {
+            document.getElementById(TYPE_BTNS[key][0]).addEventListener('click', () => {
+                enemyTypeChoice = key;
+                Object.keys(TYPE_BTNS).forEach(k => {
+                    const b = document.getElementById(TYPE_BTNS[k][0]);
+                    const on = k === key;
+                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    b.classList.toggle('bg-amber-500', on);
+                    b.classList.toggle('text-slate-950', on);
+                    b.classList.toggle('bg-slate-700', !on);
+                    b.classList.toggle('text-slate-100', !on);
+                });
+                speak(`Тип ворогів: ${TYPE_BTNS[key][1].toLowerCase()}`, 'polite');
+            });
+        });
+
+        document.getElementById('btn-radar').addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            useRadar();
+        });
+
+        document.getElementById('btn-drone').addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            useDrone();
+        });
+
+        btnMap.addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            toggleMap();
+        });
+
+        document.getElementById('btn-close-map').addEventListener('click', () => {
+            toggleMap(false);
+        });
+
+        document.getElementById('btn-status').addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            announceStatus();
+        });
+
+        btnRepair.addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            useRepairKit();
+        });
+
+        document.getElementById('btn-left').addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            turnPlayer(-1);
+        });
+
+        document.getElementById('btn-right').addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            turnPlayer(1);
+        });
+
+        document.getElementById('btn-forward').addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            movePlayer(1);
+        });
+
+        document.getElementById('btn-backward').addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            movePlayer(-1);
+        });
+
+        document.getElementById('btn-fire').addEventListener('click', () => {
+            if (handlePostGameAction()) return;
+            firePlayer();
+        });
+
+        document.getElementById('btn-repeat').addEventListener('click', () => {
+            if (lastMessage) speak(lastMessage);
+        });
+
+        // ---------- КЕРУВАННЯ НАХИЛОМ ----------
+        let tiltEnabled = false, tiltListening = false, tiltSeen = false;
+        let tiltNeutral = null, tiltArmed = false, tiltLast = 0, tiltLockUntil = 0, tiltShakeLast = 0;
+        const TILT_ANGLE = { low: 35, medium: 25, high: 15 };
+        const TILT_SHAKE = { low: 22, medium: 16, high: 11 };
+
+        function tiltAct(kind) {
+            if (!state.isPlaying || !helpModal.classList.contains('hidden')) return;
+            if (state.gameOver) { handlePostGameAction(); return; }
+            if (state.isMapOpen) return;
+            sound.init();
+            sound.playTilt(kind);
+            if (kind === 'forward') movePlayer(1);
+            else if (kind === 'back') movePlayer(-1);
+            else if (kind === 'left') turnPlayer(-1);
+            else if (kind === 'right') turnPlayer(1);
+            else if (kind === 'fire') firePlayer();
+        }
+
+        function onTiltOrientation(e) {
+            if (!tiltEnabled || e.beta == null || e.gamma == null) return;
+            tiltSeen = true;
+            const now = Date.now();
+            if (!tiltNeutral) { tiltNeutral = { b: e.beta, g: e.gamma }; tiltArmed = true; return; }
+            const thr = TILT_ANGLE[document.getElementById('sel-tilt').value];
+            const dB = e.beta - tiltNeutral.b;
+            const dG = e.gamma - tiltNeutral.g;
+            if (Math.abs(dB) < thr * 0.4 && Math.abs(dG) < thr * 0.4) {
+                tiltNeutral.b += dB * 0.02;
+                tiltNeutral.g += dG * 0.02;
+                if (now - tiltLast > 350) tiltArmed = true;
+                return;
+            }
+            if (!tiltArmed || now < tiltLockUntil || now - tiltLast < 350) return;
+            let kind = null;
+            if (Math.abs(dB) >= Math.abs(dG)) {
+                if (dB <= -thr) kind = 'forward'; else if (dB >= thr) kind = 'back';
+            } else {
+                if (dG >= thr) kind = 'right'; else if (dG <= -thr) kind = 'left';
+            }
+            if (!kind) return;
+            tiltArmed = false;
+            tiltLast = now;
+            tiltAct(kind);
+        }
+
+        function onTiltMotion(e) {
+            if (!tiltEnabled) return;
+            const a = e.accelerationIncludingGravity;
+            if (!a) return;
+            const mag = Math.sqrt((a.x || 0) ** 2 + (a.y || 0) ** 2 + (a.z || 0) ** 2);
+            const now = Date.now();
+            if (Math.abs(mag - 9.81) >= TILT_SHAKE[document.getElementById('sel-tilt').value] && now - tiltShakeLast > 700) {
+                tiltShakeLast = now;
+                tiltLockUntil = now + 700;
+                tiltArmed = false;
+                tiltAct('fire');
+            }
+        }
+
+        async function enableTilt() {
+            try {
+                const Req = (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) ? DeviceMotionEvent
+                    : ((typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) ? DeviceOrientationEvent : null);
+                if (Req) {
+                    const r = await Req.requestPermission();
+                    if (r !== 'granted') {
+                        speak('Доступ до датчиків руху не надано. Дозвольте його в налаштуваннях Safari для цього сайту.');
+                        return false;
+                    }
+                }
+                if (!tiltListening) {
+                    window.addEventListener('deviceorientation', onTiltOrientation);
+                    window.addEventListener('devicemotion', onTiltMotion);
+                    tiltListening = true;
+                }
+                return true;
+            } catch (err) {
+                speak('Не вдалося увімкнути датчики нахилу на цьому пристрої.');
+                return false;
+            }
+        }
+
+        document.getElementById('btn-tilt').addEventListener('click', async () => {
+            const btn = document.getElementById('btn-tilt');
+            if (tiltEnabled) {
+                tiltEnabled = false;
+            } else {
+                if (!(await enableTilt())) return;
+                tiltEnabled = true;
+                tiltNeutral = null;
+                tiltSeen = false;
+                setTimeout(() => {
+                    if (tiltEnabled && !tiltSeen) speak('Датчики нахилу не відповідають. Керуйте кнопками або перевірте дозволи Safari.');
+                }, 2000);
+            }
+            btn.setAttribute('aria-pressed', tiltEnabled ? 'true' : 'false');
+            btn.textContent = `Керування нахилом: ${tiltEnabled ? 'увімкнено' : 'вимкнено'}`;
+            btn.setAttribute('aria-label', `Керування нахилом: ${tiltEnabled ? 'увімкнено' : 'вимкнено'}. Натисніть, щоб ${tiltEnabled ? 'вимкнути' : 'увімкнути'}`);
+            speak(tiltEnabled
+                ? 'Керування нахилом увімкнено. Тримайте телефон зручно. Нахил від себе — вперед, на себе — назад, вліво чи вправо — поворот, різкий помах — постріл.'
+                : 'Керування нахилом вимкнено.', 'polite');
+        });
+
+        const helpModal = document.getElementById('help-modal');
+        document.getElementById('btn-help').addEventListener('click', () => {
+            helpModal.classList.remove('hidden');
+            document.getElementById('btn-close-help').focus();
+        });
+
+        document.getElementById('btn-close-help').addEventListener('click', () => {
+            helpModal.classList.add('hidden');
+            if (state.isPlaying) {
+                document.getElementById('btn-radar').focus();
+            } else {
+                document.getElementById('btn-start').focus();
+            }
+        });
+
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && sound.ctx) sound.ctx.resume();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (!state.isPlaying || !helpModal.classList.contains('hidden')) return;
+            const kk = e.key.toLowerCase();
+            if (state.isMapOpen) {
+                if (e.key === 'Escape' || kk === 'm' || kk === 'ь') { e.preventDefault(); toggleMap(false); }
+                return;
+            }
+            if (state.gameOver && (e.key.startsWith('Arrow') || ['r', 'к', 'd', 'в', 'h', 'р'].includes(kk))) {
+                e.preventDefault();
+                handlePostGameAction();
+                return;
+            }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); turnPlayer(-1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); turnPlayer(1); }
+            if (e.key === 'ArrowUp') { e.preventDefault(); movePlayer(1); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); movePlayer(-1); }
+            if (e.key === ' ' || e.key === 'Enter') {
+                if (document.activeElement.tagName !== 'BUTTON') {
+                    e.preventDefault();
+                    if (!handlePostGameAction()) firePlayer();
+                }
+            }
+            if (e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'к') {
+                e.preventDefault();
+                useRadar();
+            }
+            if (e.key.toLowerCase() === 'd' || e.key.toLowerCase() === 'в') {
+                e.preventDefault();
+                useDrone();
+            }
+            if (e.key.toLowerCase() === 'h' || e.key.toLowerCase() === 'р') {
+                e.preventDefault();
+                useRepairKit();
+            }
+            if (e.key.toLowerCase() === 'm' || e.key.toLowerCase() === 'ь') {
+                e.preventDefault();
+                toggleMap();
+            }
+        });
+    </script>
+</body>
+</html>
